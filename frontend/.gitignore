@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+build/
+
+# Сгенерированные ассеты
+public/monaco/
+public/scratch/*
+!public/scratch/README.md
+
+.env
+.env.local
+*.log
+npm-debug.log*
+
+.DS_Store
+*.tsbuildinfo

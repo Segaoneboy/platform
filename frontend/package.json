@@ -1,0 +1,39 @@
+{
+  "name": "creitivika-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single-window learning platform: Python IDE + Scratch 3.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "predev": "node scripts/copy-monaco.mjs",
+    "dev": "next dev -p 3000",
+    "prebuild": "node scripts/copy-monaco.mjs",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "monaco:copy": "node scripts/copy-monaco.mjs",
+    "scratch:build": "node scripts/build-scratch.mjs"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.6.0",
+    "lucide-react": "^1.87.0",
+    "monaco-editor": "^0.52.2",
+    "next": "^14.2.33",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.33",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}

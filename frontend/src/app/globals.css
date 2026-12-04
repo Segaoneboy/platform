@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Значения подставляются next/font в layout.tsx; ниже — безопасные фолбэки */
+  --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #f4f6fb;
+  color: #1e293b;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overscroll-behavior: none;
+}
+
+/* Светлые тонкие скроллбары: контент урока и консоль */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* Тёмная консоль: скроллбар под цвет блока вывода */
+.console-scroll {
+  scrollbar-color: #334155 transparent;
+}
+
+.console-scroll::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
+
+.console-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #475569;
+}
+
+/* Вывод программы */
+.terminal {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.terminal-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Аккуратный фокус для клавиатурной навигации */
+:focus-visible {
+  outline: 2px solid #3b5bdb;
+  outline-offset: 2px;
+}
+
+/* Перетаскивание разделителя: курсор и запрет выделения по всей странице,
+   а iframe Scratch не перехватывает указатель посреди жеста. */
+body.is-resizing-x,
+body.is-resizing-x * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+body.is-resizing-y,
+body.is-resizing-y * {
+  cursor: row-resize !important;
+  user-select: none !important;
+}
+
+body.is-resizing-x iframe,
+body.is-resizing-y iframe {
+  pointer-events: none;
+}
+

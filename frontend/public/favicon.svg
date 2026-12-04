@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Креайтивика">
+  <rect width="64" height="64" rx="16" fill="#3B5BDB" />
+  <text
+    x="31"
+    y="42"
+    font-family="Onest, Montserrat, Arial, sans-serif"
+    font-size="30"
+    font-weight="800"
+    fill="#FFFFFF"
+    text-anchor="middle"
+  >it</text>
+  <circle cx="51" cy="51" r="7" fill="#94EB3B" />
+</svg>

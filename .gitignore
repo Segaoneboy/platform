@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+out/
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+coverage/
+*.tsbuildinfo
+frontend/public/monaco/
+frontend/public/scratch/*
+!frontend/public/scratch/README.md
+frontend/.cache/

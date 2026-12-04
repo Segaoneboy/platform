@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      HOST: "0.0.0.0"
+      SANDBOX_IMAGE: "creitivika/python-sandbox:3.11"
+      SANDBOX_NETWORK: "creitivika-sandbox"
+      SANDBOX_SUBNET: "172.31.240.0/24"
+      # внутри контейнера iptables обычно недоступны — изоляцию LAN делает хост
+      SANDBOX_BLOCK_LAN: "false"
+      SANDBOX_TTL_MS: "300000"
+      SANDBOX_MAX_CONCURRENT: "8"
+      CORS_ORIGINS: "http://localhost:3000"
+    volumes:
+      # бэкенд запускает контейнеры-песочницы на хосте
+      - /var/run/docker.sock:/var/run/docker.sock
+    # для SANDBOX_BLOCK_LAN=true понадобятся права на iptables хоста
+    # cap_add:
+    #   - NET_ADMIN
+    # network_mode: host
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # для доступа с других машин замените на ws://<ip-сервера>:4000/ws
+        NEXT_PUBLIC_WS_URL: "ws://localhost:4000/ws"
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
